@@ -21,8 +21,20 @@ jobs:
           node-version: "22"
           registry-url: https://registry.npmjs.org
 
+      - name: Setup bun
+        uses: oven-sh/setup-bun@v2
+
       - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
+
+      - name: Check typescript
+        run: pnpm run ts
+
+      - name: Check linter
+        run: pnpm run lint
+
+      - name: Check tests
+        run: pnpm run test
 
       # Ensure npm 11.5.1 or later is installed
       - name: Ensure npm supports trusted publishing
