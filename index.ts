@@ -137,21 +137,25 @@ const RULES: Rules = (() => {
           pattern: new RegExp(long),
           trimmedSpaced: new RegExp(` ${long.trim()} `),
         });
+
         break;
       }
 
       case 2: {
         rules.titles.push({ short, pattern: new RegExp(` ${long} `) });
+
         break;
       }
 
       case 3: {
         rules.firstNames.push({ short, pattern: new RegExp(`^(?:${long})$`) });
+
         break;
       }
 
       case 4: {
         rules.general.push({ short, pattern: new RegExp(`(^| )${long} `) });
+
         break;
       }
 
@@ -161,16 +165,19 @@ const RULES: Rules = (() => {
           trimmedSpaced: new RegExp(` ${long.trim()} `),
           startAnchored: new RegExp(`^${long.trim()} `),
         });
+
         break;
       }
 
       case 6: {
         rules.saints.push({ short, pattern: new RegExp(long) });
+
         break;
       }
 
       case 9: {
         rules.particles.push({ short, pattern: new RegExp(long) });
+
         break;
       }
 
